@@ -1,12 +1,46 @@
 [project]
-name = "cli-agent-v1"
+name = "cli-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "A modular command-line AI assistant for notes, WhatsApp, and AI chat."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.9"
+authors = [
+    {name = "Soumitra Rajguru"},
+]
 dependencies = [
-    "dotenv>=0.9.9",
-    "langchain-groq>=1.1.2",
-    "langchain[agents]>=1.2.13",
+    "python-dotenv>=1.0.0",
+    "langchain-groq>=0.2.0",
     "pywhatkit>=5.4",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",
+    "build>=1.0.0",
+]
+
+[project.scripts]
+cli-agent = "cli_agent.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "RET", "SIM", "ARG", "ERA"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
